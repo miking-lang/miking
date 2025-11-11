@@ -135,6 +135,7 @@ lang LowerUncurried = UncurriedAst + LamAst + OpaqueAst
     let tm = smap_Expr_Expr lowerUncurried tm in
     let tm = smap_Expr_Type lowerUncurriedType tm in
     let tm = smap_Expr_TypeLabel lowerUncurriedType tm in
+    let tm = smap_Expr_Pat lowerUncurriedPat tm in
     tm
   | TmUncurriedApp x ->
     let args = x.positional in
@@ -166,6 +167,11 @@ lang LowerUncurried = UncurriedAst + LamAst + OpaqueAst
       } in
     foldr mkLam (lowerUncurried x.body) params
 
+  sem lowerUncurriedPat : Pat -> Pat
+  sem lowerUncurriedPat = | pat ->
+    let pat = smap_Pat_Pat lowerUncurriedPat pat in
+    withTypePat (lowerUncurriedType (tyPat pat)) pat
+
   sem lowerUncurriedType : Type -> Type
   sem lowerUncurriedType =
   | ty -> smap_Type_Type lowerUncurriedType ty
@@ -173,7 +179,7 @@ lang LowerUncurried = UncurriedAst + LamAst + OpaqueAst
     let params = x.positional in
     let params = map lowerUncurriedType params in
     let params = if null params then [tyunit_] else params in
-    foldr tyarrow_ x.ret params
+    foldr tyarrow_ (lowerUncurriedType x.ret) params
 end
 
 lang LowerUncurryLoader = LowerUncurried + LoaderInterface
@@ -183,6 +189,7 @@ lang LowerUncurryLoader = LowerUncurried + LoaderInterface
   sem _postTypecheck loader decl += | LowerUncurryHook _ ->
     let decl = smap_Decl_Expr lowerUncurried decl in
     let decl = smap_Decl_Type lowerUncurriedType decl in
+    let decl = smap_Decl_Pat lowerUncurriedPat decl in
     (loader, decl)
 end
 
