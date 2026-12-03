@@ -11,6 +11,8 @@ export OCAMLPATH=$(pwd)/build/lib
 
 mi="${1:-build/mi-tmp2}"
 
+echo "Checking if es-boot is up to date"
+
 if [[ $# -lt 1 ]]; then
     echo "- Bootstrap"
     node --stack-size=4096 --max-old-space-size=16384 src/es-boot/mi-es-lite-node.mjs compile src/main/mi.mc --output build/mi-tmp1
@@ -20,11 +22,20 @@ else
 fi
 
 echo "- Rebuild es-boot"
-$mi compile src/main/mi-es-lite.mc --to-es --output build/mi-tmp3.mjs
+"$mi" compile src/main/mi-es-lite.mc --to-es --output build/mi-tmp3.mjs
 
 echo "- Bootstrap again"
 node --stack-size=4096 --max-old-space-size=16384 misc/node/node-run.mjs build/mi-tmp3.mjs compile src/main/mi.mc --output build/mi-tmp4
 build/mi-tmp4 compile src/main/mi.mc --native-parser --output build/mi-tmp5
 
 echo "- Compare"
-cmp build/mi-tmp2 build/mi-tmp5
+status=0
+cmp --silent "$mi" build/mi-tmp5 || status=$?
+
+case $status in
+    0) echo "es-boot is up to date" ;;
+    1) echo "es-boot is out of date: rebuilt executable differs from $mi" ;;
+    *) echo "comparison failed, code $status" ;;
+esac
+
+exit $status
