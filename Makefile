@@ -156,3 +156,4 @@ test-quick:
 test-info: misc/test
 	@echo "Tasks run:" `find build/src/ -name '*.out' | wc -l`
 	@misc/test --stats --boot --smart-dep
+	@-misc/scripts/es-boot-check
