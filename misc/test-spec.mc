@@ -470,12 +470,9 @@ testMain substituters directories location (lam api.
       (or 
         (or
           (dirIs "src/test/ecmascript")
-          (dirIs "src/test/playground")
-        )
-        (dirIs "src/stdlib")
-      )
-      (strEndsWith ".mc")
-    )
+          (dirIs "src/test/playground"))
+        (dirIs "src/stdlib"))
+      (strEndsWith ".mc"))
     [(esCompile, succ), (esRun, succ), (esDiff, succ)];
 
   -- === Java ===
