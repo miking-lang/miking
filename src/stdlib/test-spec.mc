@@ -67,13 +67,11 @@ let _elideCatSource = strJoin "\n"
   , ""
   , "lines=$(wc -l < \"$2\")"
   , "if test \"$lines\" -gt 0; then"
-  , "  echo \"$1\" output \"(full output in $2)\":"
+  , "  printf \"%s output (full output in %s):\\n\" \"$1\" \"$2\""
   , "  awk \"FNR <= 6 || FNR >= $lines-5 {print FNR \\\":\\t\\\" \\$0; next} !el {print \\\"...elided...\\\"; el=1}\" \"$2\""
-  , "  echo"
-  , "  echo"
+  , "  printf \"\\n\\n\""
   , "else"
-  , "  echo No output on \"$1\""
-  , "  echo"
+  , "  printf \"No output on %s\\n\\n\" \"$1\""
   , "fi"
   , ""
   ]
@@ -93,6 +91,9 @@ let _tupdefaultSource = strJoin "\n"
 let _tupconfigSource = strJoin "\n"
   [ ""
   ]
+
+let _passMark = "✓" 
+let _failMark = "✗" 
 
 lang TestSpec
   -- === Public API ===
@@ -154,6 +155,10 @@ lang TestSpec
   sem testMain : [Substituter] -> [String] -> Option {src : String, exe : String} -> (Api -> ()) -> ()
 
   -- === Implementation ===
+
+  -- NOTE(oerikss, 2026-12-03): Prefer printf over echo in generated shell 
+  -- scripts for consistent handling of backslash escape sequences across shell
+  -- implementations.
 
   sem substitute : Map Char {actual : String, deps : [String], friendly : String} -> String -> {actual : String, friendly : String, deps : [String]}
   sem substitute m = | str ->
@@ -288,12 +293,12 @@ lang TestSpec
         let processFunction = lam acc. lam pairF.
           if pairF.0 source then
             (if debug then
-              printLn (join ["  ✓  ", seq2string (fmtPair fromStep) pairF.1])
+              printLn (join ["  ", _passMark, "  ", seq2string (fmtPair fromStep) pairF.1])
              else ());
             foldl (lam acc. lam pair. mapInsert (fromStep pair.0) pair.1 acc) acc pairF.1
           else
             (if debug then
-              printLn (join ["   ✗ ", seq2string (fmtPair fromStep) pairF.1])
+              printLn (join ["   ", _failMark, " ", seq2string (fmtPair fromStep) pairF.1])
              else ());
             acc in
         let setSteps : Map Int Run = foldl processFunction (mapEmpty subi) testFunctions in
@@ -348,8 +353,10 @@ lang TestSpec
     let green = "\\033[0;32m" in
     let red = "\\033[0;31m" in
     let colorReset = "\\033[0m" in
-    let passMark = join [green, "✓", colorReset] in
-    let failMark = join [red, "✗", colorReset] in
+    let printStatus = lam color. lam mark. lam rule. join
+      [ "printf \"%s: ", color, mark, colorReset, " %s\\n\" "
+      , sysShellQuote rule.dir, " ", sysShellQuote rule.friendlyCommand
+      ] in
     let ruleOutput = lam rule. cons ' ' (head rule.outputs) in
     let prereq = match tags with Some tags
       then lam rule. if setMem rule.tag tags then ruleOutput rule else ""
@@ -361,8 +368,8 @@ lang TestSpec
         concat " | " (strJoin " " rule.extraInputs)
       , "\n\t@mkdir -p ", dirname (head rule.outputs)
       , "\n\t@cd ", rule.dir, "; if ", rule.command
-      , "; then echo ", sysShellQuote (join [rule.dir, ": ", passMark, " ", rule.friendlyCommand])
-      , "; else st=$$?; echo ", sysShellQuote (join [rule.dir, ": ", failMark, " ", rule.friendlyCommand])
+      , "; then ", printStatus green _passMark rule
+      , "; else st=$$?; ", printStatus red _failMark rule
       , " >&2; exit $$st; fi\n"
       ] in
     join
@@ -553,7 +560,7 @@ lang TestSpec
     let printWatchList = strJoin "; "
       (map (lam path. join ["find -L ", sysShellQuote path, " -type f"]) paths) in
     let printWatchList = match loc with Some loc
-      then join ["echo ", sysShellQuote loc.src, "; ", printWatchList]
+      then join ["printf \"%s\\n\" ", sysShellQuote loc.src, "; ", printWatchList]
       else printWatchList in
     let runEntr =
       let args = filter (lam str. not (eqString "--watch" str)) (tail argv) in
