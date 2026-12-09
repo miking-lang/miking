@@ -9,20 +9,6 @@ let distExtMap =
   use OCamlTypeAst in
   mapFromSeq cmpString
   [
-    ("externalDirichletLogPdf", [
-      { expr = "Owl_stats.dirichlet_logpdf ",
-        ty = tyarrows_ [otyarray_ tyfloat_, otylabel_ "alpha" (otyarray_ tyfloat_), tyfloat_],
-        libraries = ["owl"],
-        cLibraries = []
-      }
-    ]),
-    ("externalDirichletSample", [
-      { expr = "Owl_stats.dirichlet_rvs ",
-        ty = tyarrows_ [otylabel_ "alpha" (otyarray_ tyfloat_), otyarray_ tyfloat_],
-        libraries = ["owl"],
-        cLibraries = []
-      }
-    ]),
     ("externalSetSeed", [
       { expr = "
         fun seed -> (
