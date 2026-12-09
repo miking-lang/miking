@@ -9,20 +9,6 @@ let distExtMap =
   use OCamlTypeAst in
   mapFromSeq cmpString
   [
-    ("externalMultinomialLogPmf", [
-      { expr = "Owl_stats.multinomial_logpdf ",
-        ty = tyarrows_ [otyarray_ tyint_, otylabel_ "p" (otyarray_ tyfloat_), tyfloat_],
-        libraries = ["owl"],
-        cLibraries = []
-      }
-    ]),
-    ("externalMultinomialSample", [
-      { expr = "Owl_stats.multinomial_rvs ",
-        ty = tyarrows_ [tyint_, otylabel_ "p" (otyarray_ tyfloat_), otyarray_ tyint_],
-        libraries = ["owl"],
-        cLibraries = []
-      }
-    ]),
     ("externalCategoricalSample", [
       { expr = "Owl_stats.categorical_rvs ",
         ty = tyarrows_ [otyarray_ tyfloat_, tyint_],
