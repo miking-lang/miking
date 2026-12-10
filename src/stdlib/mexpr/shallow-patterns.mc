@@ -1037,7 +1037,7 @@ lang ShallowCon = ShallowBase + DataPat
     case toCheck then
       let cCase = lam acc. lam c.
         withType tystr_
-          (match_ (withType (ntycon_ ty) (nvar_ scrutinee)) (npcon_ c pvarw_)
+          (match_ (withType (ntycon_ ty) (nvar_ scrutinee)) (withTypePat (ntycon_ ty) (npcon_ c pvarw_))
             (withType tystr_ (str_ (concat (nameGetStr c) " _")))
             acc) in
       (FKApp (), fsString (foldl cCase (withType tystr_ (str_ "!_")) toCheck))
