@@ -552,7 +552,6 @@ testMain substituters directories location (lam api.
   api.tests [owl]
     (elem
       [ "src/stdlib/ext/matrix-ext.mc"
-      , "src/stdlib/ext/dist-ext.mc"
       , "src/stdlib/ext/cblas-ext.mc"
       , "src/stdlib/ext/mat-ext.mc"
       , "src/stdlib/ext/vec-ext.mc"
