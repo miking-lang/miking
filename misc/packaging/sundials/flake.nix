@@ -54,7 +54,7 @@
             pkgs.gdb
 
             lwt # For async-ext.mc
-            owl # For dist-ext.mc
+            owl # For matrix-ext.mc
             toml # For toml-ext.mc
             self.legacyPackages.${system}.${sundialsml} # for sundials-ext.mc
           ];
