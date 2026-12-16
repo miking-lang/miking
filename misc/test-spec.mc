@@ -554,8 +554,6 @@ testMain substituters directories location (lam api.
     (elem
       [ "src/stdlib/ext/matrix-ext.mc"
       , "src/stdlib/ext/cblas-ext.mc"
-      , "src/stdlib/ext/mat-ext.mc"
-      , "src/stdlib/ext/vec-ext.mc"
       ])
     [(eval, fail), (compile, succ), (run, succ), (mlangCompile, succ), (mlangRun, succ)];
 
