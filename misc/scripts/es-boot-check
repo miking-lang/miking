@@ -1,19 +1,19 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 # Determines if the committed es-boot is up to date by checking if a rebuilt version produces the same final executable.
 # Takes a positional argument for the mi exe to use for rebuilding es-boot.
 # If no positional argument, a temporary mi exe will be bootstrapped and used instead.
 
-set -euo pipefail
+set -eu
 
-export MCORE_LIBS=stdlib=$(pwd)/src/stdlib
-export OCAMLPATH=$(pwd)/build/lib
+export MCORE_LIBS="stdlib=$(pwd)/src/stdlib"
+export OCAMLPATH="$(pwd)/build/lib"
 
 mi="${1:-build/mi-tmp2}"
 
 echo "Checking if es-boot is up to date"
 
-if [[ $# -lt 1 ]]; then
+if [ $# -lt 1 ]; then
     echo "- Bootstrap"
     node --stack-size=4096 --max-old-space-size=16384 src/es-boot/mi-es-lite-node.mjs compile src/main/mi.mc --output build/mi-tmp1
     build/mi-tmp1 compile src/main/mi.mc --native-parser --output build/mi-tmp2
@@ -30,7 +30,7 @@ build/mi-tmp4 compile src/main/mi.mc --native-parser --output build/mi-tmp5
 
 echo "- Compare"
 status=0
-cmp --silent "$mi" build/mi-tmp5 || status=$?
+cmp -s "$mi" build/mi-tmp5 || status=$?
 
 case $status in
     0) echo "es-boot is up to date" ;;
