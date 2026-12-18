@@ -66,7 +66,7 @@ The `miking-pack.XXXXXX` folder can be renamed and moved around freely as long a
 
 `mi-setup` is a POSIX shell script which depends on the commands `realpath`, `dirname` and `find` usually available on any Unix system (included in coreutils and findutils respectively).
 
-The tarball includes everything needed for `test-compile` to pass, including a C compiler, OCaml, `owl` and C library dependencies.
+The tarball includes everything needed for `test-compile` to pass, including a C compiler, OCaml and C library dependencies.
 
 ### Implementation
 

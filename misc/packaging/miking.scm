@@ -8,10 +8,6 @@
   #:use-module (guix utils)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages compression)
-  #:use-module (gnu packages maths)
-  #:use-module (gnu packages python)
-  #:use-module (gnu packages python-xyz)
   #:use-module (gnu packages ocaml))
 
 (define-public ocaml-ISO8601
@@ -62,30 +58,6 @@
 provided.")
     (license license:isc)))
 
-(define-public ocaml-npy
-  (package
-    (name "ocaml-npy")
-    (version "0.0.9")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/LaurentMazare/npy-ocaml")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "1fryglkm20h6kdqjl55b7065b34bdg3g3p6j0jv33zvd1m5888m1"))))
-    (build-system dune-build-system)
-    (native-inputs (list zlib python-wrapper python-numpy))
-    (propagated-inputs (list camlzip))
-    (home-page "https://github.com/LaurentMazare/npy-ocaml")
-    (synopsis "Numpy npy file format reading/writing for OCaml")
-    (description
-     "A library providing simple read/write function using the numpy npy/npz
-file formats.  These can be used to save a bigarray to disk and then load it
-from python using numpy.")
-    (license license:asl2.0)))
-
 (define-public ocaml-toml
   (package
     (name "ocaml-toml")
@@ -110,34 +82,6 @@ from python using numpy.")
 TOML, a minimal configuration file format.  Helpful getters to retrieve data as
 OCaml primitive types are also supplied.")
     (license license:lgpl3)))
-
-(define-public ocaml-owl
-  (package
-    (name "ocaml-owl")
-    (version "1.1")
-    (source (origin
-              (method git-fetch)
-              (uri (git-reference
-                    (url "https://github.com/owlbarn/owl")
-                    (commit version)))
-              (file-name (git-file-name name version))
-              (sha256
-               (base32
-                "08jvgf1fd7d28cxxjifx4ikmwcbfbiyw0sivw3xy4vdzvbyc9xw9"))))
-    (build-system dune-build-system)
-    (propagated-inputs (list openblas zlib ocaml-ctypes ocaml-npy ocaml-compiler-libs))
-    (native-inputs (list ocaml-alcotest ocaml-base ocaml-stdio))
-    (home-page "https://github.com/owlbarn/owl")
-    (synopsis "OCaml Scientific and Engineering Computing")
-    (description
-     "Owl is an OCaml numerical library.  It supports N-dimensional
-arrays, both dense and sparse matrix operations, linear algebra,
-regressions, fast Fourier transforms, and many advanced mathematical
-and statistical functions (such as Markov chain Monte Carlo methods).
-Recently, Owl has implemented algorithmic differentiation which
-simplifies developing machine learning and neural network
-algorithms.")
-    (license license:expat)))
 
 (define-syntax-rule (and/fn functions ...)
   (lambda args (and (apply functions args) ...)))
@@ -183,7 +127,6 @@ algorithms.")
     (native-inputs
      (list
       ocaml-lwt         ;; For async-ext.mc
-      ocaml-owl         ;; For dist-ext.mc
       ocaml-toml        ;; For toml-ext.mc
       ))
     (synopsis "Meta language system for creating embedded DSLs.")
