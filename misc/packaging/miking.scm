@@ -183,7 +183,7 @@ algorithms.")
     (native-inputs
      (list
       ocaml-lwt         ;; For async-ext.mc
-      ocaml-owl         ;; For dist-ext.mc
+      ocaml-owl         ;; For matrix-ext.mc
       ocaml-toml        ;; For toml-ext.mc
       ))
     (synopsis "Meta language system for creating embedded DSLs.")

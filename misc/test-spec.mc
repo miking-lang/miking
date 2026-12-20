@@ -244,6 +244,7 @@ testMain substituters directories location (lam api.
       , "src/stdlib/ext/ext-test.mc"
       , "src/stdlib/ext/local-search.mc"
       , "src/stdlib/ext/arr-ext.mc"
+      , "src/stdlib/ext/math-ext.mc"
       , "src/stdlib/ext/reflection-ext.mc"
       , "src/test/examples/external/ext-list-map.mc"
       , "src/test/examples/external/ext-list-concat-map.mc"
@@ -551,9 +552,7 @@ testMain substituters directories location (lam api.
 
   api.tests [owl]
     (elem
-      [ "src/stdlib/ext/math-ext.mc"
-      , "src/stdlib/ext/matrix-ext.mc"
-      , "src/stdlib/ext/dist-ext.mc"
+      [ "src/stdlib/ext/matrix-ext.mc"
       , "src/stdlib/ext/cblas-ext.mc"
       , "src/stdlib/ext/mat-ext.mc"
       , "src/stdlib/ext/vec-ext.mc"
