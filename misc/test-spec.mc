@@ -107,10 +107,6 @@ testMain substituters directories location (lam api.
 
   let origin = api.file (lam x. x) in
 
-  let owl = api.dependency (lam.
-    if eqi 0 (command "ocamlfind query owl >/dev/null 2>&1")
-    then DepAvailable ()
-    else DepUnavailable ()) in
   let sundials = api.dependency (lam.
     if eqi 0 (command "ocamlfind query sundialsml >/dev/null 2>&1")
     then DepAvailable ()
@@ -383,9 +379,7 @@ testMain substituters directories location (lam api.
   -- since we're just testing, not benchmarking
   -- NOTE(vipa, 2024-11-13): We skip interpretation, since many of
   -- those end up quite slow
-  -- TODO(vipa, 2026-04-08): I'm not sure that *all* of these require
-  -- owl, so we might be able to be a bit more specific
-  api.tests [owl]
+  api.tests []
     (and (strStartsWith "src/test/microbenchmark/") (strEndsWith ".mc"))
     [(eval, dont), (run, dont), (mlangRun, dont), (runBench, succ)];
 
@@ -547,17 +541,6 @@ testMain substituters directories location (lam api.
   api.tests [lwt]
     (eqString "src/test/examples/async/tick.mc")
     [(eval, dont), (compile, succ), (run, dont), (mlangCompile, succ), (mlangRun, dont)];
-
-  -- === Owl ===
-
-  api.tests [owl]
-    (elem
-      [ "src/stdlib/ext/matrix-ext.mc"
-      , "src/stdlib/ext/cblas-ext.mc"
-      , "src/stdlib/ext/mat-ext.mc"
-      , "src/stdlib/ext/vec-ext.mc"
-      ])
-    [(eval, fail), (compile, succ), (run, succ), (mlangCompile, succ), (mlangRun, succ)];
 
   -- === toml ===
 
